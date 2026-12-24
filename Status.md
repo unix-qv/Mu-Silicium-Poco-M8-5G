@@ -32,17 +32,11 @@
 <tr>
 <td valign="top">
 
-<table width="100%">
-<tr>
-<th width="50%" align="center">🐧 Linux</th>
-<th width="50%" align="center">🪟 Windows</th>
-</tr>
-<tr>
-<td align="center"><sub>postmarketOS (Plasma Mobile) · kernel 6.12<br>Debian (XFCE) · kernel 6.6</sub></td>
-<td align="center"><sub>WinPE ARM64 · RAM boot · <a href="WinPE/README.md">how to run</a></sub></td>
-</tr>
+<table>
 <tr>
 <td valign="top">
+
+**Linux**
 
 | Feature     | State |
 |:------------|:-----:|
@@ -59,9 +53,11 @@
 </td>
 <td valign="top">
 
+**Windows (WinPE)**
+
 | Feature          | State |
 |:-----------------|:-----:|
-| Boot (WinPE)     | ⚠️    |
+| Boot             | ⚠️    |
 | Display          | ✅    |
 | Touchscreen      | ✅    |
 | Internal Storage | ⚠️    |
@@ -70,9 +66,5 @@
 | GPU              | ❔    |
 
 </td>
-</tr>
-<tr>
-<td></td>
-<td><sub><b>Internal Storage:</b> 512 GB userdata and partitions are detected, nothing is written.<br><b>USB:</b> screenshots over USB work.</sub></td>
 </tr>
 </table>
