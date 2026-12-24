@@ -26,4 +26,33 @@
 | USB Power Delivery |             | ❔    |
 | Mass Storage       |             | ❔    |
 | Windows Boot       | WinPE boots | ⚠️    |
-| Linux Boot         | postmarketOS (Plasma Mobile), kernel 6.12; Debian (XFCE), kernel 6.6, touch works | ✅    |
+| Linux Boot         | See Linux Status below | ✅    |
+
+### Linux Status
+
+Tested: postmarketOS (Plasma Mobile) with kernel 6.12 and Debian (XFCE) with kernel 6.6.
+
+| Feature       | Description | State |
+|:--------------|:------------|:-----:|
+| Display       |             | ✅    |
+| Touchscreen   |             | ✅    |
+| USB / SSH     |             | ❔    |
+| Wi-Fi         |             | ❔    |
+| Bluetooth     |             | ❔    |
+| Audio         |             | ❔    |
+| Cameras       |             | ❔    |
+| Modem / SIM   |             | ❔    |
+| GPU           |             | ❔    |
+
+### Windows Status
+
+Tested: WinPE.
+
+| Feature       | Description | State |
+|:--------------|:------------|:-----:|
+| Boot          | WinPE boots | ⚠️    |
+| Display       |             | ❔    |
+| Touchscreen   |             | ❔    |
+| USB           |             | ❔    |
+| Wi-Fi         |             | ❔    |
+| GPU           |             | ❔    |
