@@ -28,9 +28,13 @@
 | Windows Boot       | WinPE boots | ⚠️    |
 | Linux Boot         | See Linux Status below | ✅    |
 
+<table>
+<tr>
+<td valign="top">
+
 ### Linux Status
 
-Tested: postmarketOS (Plasma Mobile) with kernel 6.12 and Debian (XFCE) with kernel 6.6.
+Tested: postmarketOS (Plasma Mobile), kernel 6.12 and Debian (XFCE), kernel 6.6.
 
 | Feature       | Description | State |
 |:--------------|:------------|:-----:|
@@ -43,6 +47,9 @@ Tested: postmarketOS (Plasma Mobile) with kernel 6.12 and Debian (XFCE) with ker
 | Cameras       |             | ❔    |
 | Modem / SIM   |             | ❔    |
 | GPU           |             | ❔    |
+
+</td>
+<td valign="top">
 
 ### Windows Status
 
@@ -57,3 +64,7 @@ Tested: WinPE (RAM boot, see [WinPE/](WinPE/README.md)).
 | USB              | Screenshots over USB                                     | ✅    |
 | Wi-Fi            |                                                          | ❔    |
 | GPU              |                                                          | ❔    |
+
+</td>
+</tr>
+</table>
