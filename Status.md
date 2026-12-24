@@ -10,7 +10,7 @@
 <img align="right" src="Resources/Pictures/Poco-M8-5G.png" width="250" alt="Preview">
 
 **State:** Active <br>
-**Codename:** TBD
+**Codename:** kunzite
 
 **Contributors:** [unix-qv](https://github.com/unix-qv/)
 

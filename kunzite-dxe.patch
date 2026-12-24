@@ -1,0 +1,38 @@
+diff --git a/MdeModulePkg/Core/Dxe/Dispatcher/Dispatcher.c b/MdeModulePkg/Core/Dxe/Dispatcher/Dispatcher.c
+index 4c9df94..638e622 100644
+--- a/MdeModulePkg/Core/Dxe/Dispatcher/Dispatcher.c
++++ b/MdeModulePkg/Core/Dxe/Dispatcher/Dispatcher.c
+@@ -32,6 +32,9 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
+ **/
+ 
+ #include "DxeMain.h"
++#ifdef KUNZITE_RAM_TRACE
++#include "KunziteDxe.h"
++#endif
+ 
+ //
+ // The Driver List contains one copy of every driver that has been discovered.
+@@ -453,6 +456,9 @@ CoreDispatcher (
+       //
+       if ((DriverEntry->ImageHandle == NULL) && !DriverEntry->IsFvImage) {
+         DEBUG ((DEBUG_INFO, "Loading driver %g\n", &DriverEntry->FileName));
++#ifdef KUNZITE_RAM_TRACE
++        KunziteDxe (DriverEntry->FileName.Data1, "LOAD ", 0xFFFFFF00);
++#endif
+         Status = CoreLoadImage (
+                    FALSE,
+                    gDxeCoreImageHandle,
+@@ -517,7 +523,13 @@ CoreDispatcher (
+           );
+         ASSERT (DriverEntry->ImageHandle != NULL);
+ 
++#ifdef KUNZITE_RAM_TRACE
++        KunziteDxe (DriverEntry->FileName.Data1, "START ", 0xFFFFFF00);
++#endif
+         Status = CoreStartImage (DriverEntry->ImageHandle, NULL, NULL);
++#ifdef KUNZITE_RAM_TRACE
++        KunziteDxe (DriverEntry->FileName.Data1, EFI_ERROR (Status) ? "ERROR " : "DONE ", EFI_ERROR (Status) ? 0xFFFF6060 : 0xFF00FF00);
++#endif
+ 
+         REPORT_STATUS_CODE_WITH_EXTENDED_DATA (
+           EFI_PROGRESS_CODE,
