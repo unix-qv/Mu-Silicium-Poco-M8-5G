@@ -25,5 +25,5 @@
 | USB Device Mode    |             | ❔    |
 | USB Power Delivery |             | ❔    |
 | Mass Storage       |             | ❔    |
-| Windows Boot       |             | ⚠️    |
+| Windows Boot       | WinPE boots | ⚠️    |
 | Linux Boot         |             | ✅    |
