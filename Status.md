@@ -32,39 +32,47 @@
 <tr>
 <td valign="top">
 
-### Linux Status
+<table width="100%">
+<tr>
+<th width="50%" align="center">🐧 Linux</th>
+<th width="50%" align="center">🪟 Windows</th>
+</tr>
+<tr>
+<td align="center"><sub>postmarketOS (Plasma Mobile) · kernel 6.12<br>Debian (XFCE) · kernel 6.6</sub></td>
+<td align="center"><sub>WinPE ARM64 · RAM boot · <a href="WinPE/README.md">how to run</a></sub></td>
+</tr>
+<tr>
+<td valign="top">
 
-Tested: postmarketOS (Plasma Mobile), kernel 6.12 and Debian (XFCE), kernel 6.6.
-
-| Feature       | Description | State |
-|:--------------|:------------|:-----:|
-| Display       |             | ✅    |
-| Touchscreen   |             | ✅    |
-| USB / SSH     |             | ❔    |
-| Wi-Fi         |             | ❔    |
-| Bluetooth     |             | ❔    |
-| Audio         |             | ❔    |
-| Cameras       |             | ❔    |
-| Modem / SIM   |             | ❔    |
-| GPU           |             | ❔    |
+| Feature     | State |
+|:------------|:-----:|
+| Display     | ✅    |
+| Touchscreen | ✅    |
+| USB / SSH   | ❔    |
+| Wi-Fi       | ❔    |
+| Bluetooth   | ❔    |
+| Audio       | ❔    |
+| Cameras     | ❔    |
+| Modem / SIM | ❔    |
+| GPU         | ❔    |
 
 </td>
 <td valign="top">
 
-### Windows Status
-
-Tested: WinPE (RAM boot, see [WinPE/](WinPE/README.md)).
-
-| Feature          | Description                                              | State |
-|:-----------------|:---------------------------------------------------------|:-----:|
-| Boot             | WinPE boots                                              | ⚠️    |
-| Display          |                                                          | ✅    |
-| Touchscreen      |                                                          | ✅    |
-| Internal Storage | 512 GB userdata and partitions are detected, not written | ⚠️    |
-| USB              | Screenshots over USB                                     | ✅    |
-| Wi-Fi            |                                                          | ❔    |
-| GPU              |                                                          | ❔    |
+| Feature          | State |
+|:-----------------|:-----:|
+| Boot (WinPE)     | ⚠️    |
+| Display          | ✅    |
+| Touchscreen      | ✅    |
+| Internal Storage | ⚠️    |
+| USB              | ✅    |
+| Wi-Fi            | ❔    |
+| GPU              | ❔    |
 
 </td>
+</tr>
+<tr>
+<td></td>
+<td><sub><b>Internal Storage:</b> 512 GB userdata and partitions are detected, nothing is written.<br><b>USB:</b> screenshots over USB work.</sub></td>
 </tr>
 </table>
