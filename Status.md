@@ -46,13 +46,14 @@ Tested: postmarketOS (Plasma Mobile) with kernel 6.12 and Debian (XFCE) with ker
 
 ### Windows Status
 
-Tested: WinPE.
+Tested: WinPE (RAM boot, see [WinPE/](WinPE/README.md)).
 
-| Feature       | Description | State |
-|:--------------|:------------|:-----:|
-| Boot          | WinPE boots | ⚠️    |
-| Display       |             | ❔    |
-| Touchscreen   |             | ❔    |
-| USB           |             | ❔    |
-| Wi-Fi         |             | ❔    |
-| GPU           |             | ❔    |
+| Feature          | Description                                              | State |
+|:-----------------|:---------------------------------------------------------|:-----:|
+| Boot             | WinPE boots                                              | ⚠️    |
+| Display          |                                                          | ✅    |
+| Touchscreen      |                                                          | ✅    |
+| Internal Storage | 512 GB userdata and partitions are detected, not written | ⚠️    |
+| USB              | Screenshots over USB                                     | ✅    |
+| Wi-Fi            |                                                          | ❔    |
+| GPU              |                                                          | ❔    |
