@@ -26,4 +26,4 @@
 | USB Power Delivery |             | ❔    |
 | Mass Storage       |             | ❔    |
 | Windows Boot       | WinPE boots | ⚠️    |
-| Linux Boot         | postmarketOS (Plasma Mobile), kernel 6.12 | ✅    |
+| Linux Boot         | postmarketOS (Plasma Mobile), kernel 6.12; Debian (XFCE), kernel 6.6, touch works | ✅    |
