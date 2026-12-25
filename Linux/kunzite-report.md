@@ -8,7 +8,7 @@
 |:--|:--:|:--|
 | Display | ✅ | `simpledrm` 1080×2392 @ 60 Hz |
 | Backlight | ✅ | AMOLED DCS `0x51` via DSI0 (`0x0AE94000`, 6G v2.6) + Phosh top-bar slider |
-| Touchscreen | ✅ | FocalTech FT3683G/FT5672 (`kunzite-inputd`, verified); Goodix GT9916K (`goodix,brl-d` Berlin-D SPI, experimental) |
+| Touchscreen | ✅ | FocalTech FT3683G/FT5672 (`kunzite-inputd`) & Goodix GT9916K (`kunzite-inputd-goodix`, `goodix,brl-d` Berlin-D SPI, `0x10308`) — both hardware-verified |
 | Side Buttons | ✅ | `KEY_POWER`, `KEY_VOLUMEDOWN` (PMIC PON `0x01300`), `KEY_VOLUMEUP` (PM6450 GPIO1 `0x18800`) |
 | USB | ✅ | `dwc3` peripheral (`a600000.usb`), CDC NCM network + SSH (`172.16.42.1`) |
 | Wi-Fi | ✅ | Native `wlan0` — WCN3990 `ath10k_snoc` + `WPSS` (`adrastea/wpss.mdt` + `bd17glt.bin`), 2.4 & 5 GHz VHT 80 MHz (verified live up to 390 Mbit/s) |
@@ -24,4 +24,4 @@
 | Thermal | ❌ | none |
 | Sensors | ❌ | none |
 
-Note: Hardware features marked `✅` above have been functionally verified on real POCO M8 5G (`kunzite`, FocalTech FT3683G panel) hardware; Goodix GT9916K touch support is implemented from mainline `goodix_berlin_spi` + stock `dtbo` specs and awaiting hardware test on a Goodix unit.
+Note: Hardware features marked `✅` above have been functionally verified on real POCO M8 5G (`kunzite`) hardware across both FocalTech FT3683G/FT5672 and Goodix GT9916K panels, and on both Android 16 and Android 17 bootloaders (`boot_img_hdr v2`, 4096-byte pages, `text_offset=0`).

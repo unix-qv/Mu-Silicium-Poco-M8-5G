@@ -289,10 +289,15 @@ static int goodix_parse_ic_info(const uint8_t *data, uint16_t length, uint32_t *
         off += (size_t)n * 2;
         if (off >= length) return 0;
     }
-    /* Inside goodix_berlin_ic_info_misc: touch_data_addr is at offset 48 bytes */
+    /* Inside goodix_berlin_ic_info_misc (packed):
+     *   +0..+43: cmd/reply/fw_state/fw_buf/frame_data/pack/lens (44 bytes)
+     *   +44: touch_data_addr (u32)
+     *   +48: touch_data_head_len (u16, typically 8)
+     *   +50: point_struct_len (u16, typically 8)
+     */
     if (off + 52 > length) return 0;
-    uint32_t taddr = get_le32(data + off + 48);
-    if (taddr == 0 || taddr == 0xFFFFFFFFU) return 0;
+    uint32_t taddr = get_le32(data + off + 44);
+    if (taddr < 0x10000U || taddr > 0x40000U) return 0;
     *touch_addr_out = taddr;
     return 1;
 }
@@ -480,13 +485,18 @@ int main(int argc, char **argv) {
         return 0;
     }
 
+    int debug_mode = 0;
+    for (int a = 1; a < argc; a++) {
+        if (strcmp(argv[a], "--debug") == 0) debug_mode = 1;
+    }
+
     int tfd = create_touch_uinput();
     if (tfd < 0) {
         if (pth_ok) pthread_join(pth, NULL);
         return 1;
     }
-    fprintf(stderr, "kunzite-inputd-goodix: Goodix GT9916K active (touch_data_addr=0x%05x, 1080x2392)\n",
-            touch_addr);
+    fprintf(stderr, "kunzite-inputd-goodix: Goodix GT9916K active (touch_data_addr=0x%05x, 1080x2392, debug=%d)\n",
+            touch_addr, debug_mode);
 
     int active_id[MAX_SLOTS];
     for (int i = 0; i < MAX_SLOTS; i++) active_id[i] = -1;
@@ -495,6 +505,7 @@ int main(int argc, char **argv) {
     int subpixel_16x = -1; /* auto-detect 16x subpixel (0x4380 x 0x9580) vs 1x */
     uint8_t evbuf[GOODIX_HEADER_SIZE + MAX_SLOTS * GOODIX_TOUCH_SIZE + GOODIX_CHECKSUM_SIZE];
     const uint8_t zero_byte = 0;
+    int dbg_count = 0;
 
     while (!g_stop) {
         /* Read header (8B) + 2 touches (16B) + cksum (2B) = 26B */
@@ -510,6 +521,15 @@ int main(int argc, char **argv) {
             continue;
         }
 
+        if (debug_mode && dbg_count < 30) {
+            fprintf(stderr, "DBG[%d] st=%02x n=%u hdr_ok=%d raw:", dbg_count, status,
+                    (unsigned)(evbuf[2] & 0x0F), goodix_checksum_valid(evbuf, GOODIX_HEADER_SIZE));
+            for (size_t k = 0; k < init_len; k++) fprintf(stderr, " %02x", evbuf[k]);
+            fprintf(stderr, "\n");
+            fflush(stderr);
+            dbg_count++;
+        }
+
         if (!goodix_checksum_valid(evbuf, GOODIX_HEADER_SIZE)) {
             goodix_spi_write(touch_addr, &zero_byte, 1);
             usleep(4000);
@@ -517,7 +537,7 @@ int main(int argc, char **argv) {
         }
 
         if (status & GOODIX_TOUCH_EVENT) {
-            int n = status & 0x0F;
+            int n = evbuf[2] & 0x0F;
             if (n > MAX_SLOTS) n = MAX_SLOTS;
 
             int ok = 1;
