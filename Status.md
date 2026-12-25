@@ -34,17 +34,21 @@
 
 **Linux**
 
-| Feature     | State |
-|:------------|:-----:|
-| Display     | ✅    |
-| Touchscreen | ✅    |
-| USB / SSH   | ✅    |
-| Wi-Fi       | ❌    |
-| Bluetooth   | ❌    |
-| Audio       | ❌    |
-| Cameras     | ❌    |
-| Modem / SIM | ❌    |
-| GPU         | ❌    |
+| Feature            | State |
+|:-------------------|:-----:|
+| Display            | ✅    |
+| Backlight          | ✅    |
+| Touchscreen        | ✅    |
+| Side Buttons       | ✅    |
+| USB / SSH          | ✅    |
+| Wi-Fi (2.4/5 GHz)  | ✅    |
+| Battery / Charging | ✅    |
+| Torch (LED)        | ✅    |
+| Bluetooth          | ❌    |
+| Audio              | ❌    |
+| Cameras            | ❌    |
+| Modem / SIM        | ❌    |
+| GPU                | ❌    |
 
 </td>
 <td valign="top">
