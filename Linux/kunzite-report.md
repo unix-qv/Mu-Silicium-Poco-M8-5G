@@ -1,7 +1,7 @@
 ﻿# kunzite Linux check
 
-- Kernel: 6.13.0
-- OS: postmarketOS v25.06 (RAM boot via Mu-Silicium)
+- Kernel: 7.3.11
+- OS: postmarketOS v25.06 (vanilla mainline 7.3.11, RAM boot via Mu-Silicium)
 - Date: 2026-12-25
 
 | Feature | State | Info |
