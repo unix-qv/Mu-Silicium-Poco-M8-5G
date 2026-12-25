@@ -62,8 +62,8 @@
 | Touchscreen      | ✅    |
 | Internal Storage | ⚠️    |
 | USB              | ✅    |
-| Wi-Fi            | ❌    |
-| GPU              | ❌    |
+| Wi-Fi            | ❔    |
+| GPU              | ❔    |
 
 </td>
 </tr>
