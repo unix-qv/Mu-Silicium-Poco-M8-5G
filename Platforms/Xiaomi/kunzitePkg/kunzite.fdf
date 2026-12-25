@@ -79,9 +79,15 @@ READ_STATUS        = TRUE
 READ_LOCK_CAP      = TRUE
 READ_LOCK_STATUS   = TRUE
 
+!if $(USE_RAM_PROFILE) == 1
   !include Include/RamAPRIORI.inc
   !include Include/RamDXE.inc
   # The minimal RAM target does not load vendor firmware files.
+!else
+  !include Include/APRIORI.inc
+  !include Include/DXE.inc
+  !include Include/RAW.inc
+!endif
 
   # RAM Manager
   INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf

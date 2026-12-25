@@ -50,6 +50,7 @@ def extract(src):
   if 19 in s:
    out.with_suffix('.depex').write_bytes(s[19])
    dep=f'  DXE_DEPEX|{name}.depex|*\n'
+  dep_sec='' if dep else '\n[Depex]\n  TRUE\n'
   out.write_text(f"""[Defines]
   INF_VERSION = 0x0001001B
   BASE_NAME = {name}
@@ -60,13 +61,11 @@ def extract(src):
 
 [Binaries.AARCH64]
 {dep}  PE32|{name}.efi|*
-
-[Depex]
-  TRUE
-""")
+{dep_sec}""")
  raw=root/'Private/RawFiles'
  raw.mkdir(parents=True,exist_ok=True)
- for name in ['SecParti.cfg','uefipil.cfg','QcomChargerCfg.cfg']:
+ raw_names=['SecParti.cfg','uefipil.cfg','QcomChargerCfg.cfg','Panel_p17_35_0F_0b_amoled_dsc_vid.xml','Panel_p17_41_02_0a_amoled_dsc_vid.xml','Panel_p17_41_0F_0c_amoled_dsc_vid.xml','Panel_p17_dummy_amoled_dsc_vid.xml']
+ for name in raw_names:
   (raw/name).write_bytes(mods[name.lower()][1][25])
- print(len(used),'ARM64 modules, 3 raw files, source SHA256',hashlib.sha256(data).hexdigest())
+ print(len(used),'ARM64 modules,',len(raw_names),'raw files, source SHA256',hashlib.sha256(data).hexdigest())
 if __name__=='__main__': extract(Path(sys.argv[1]))

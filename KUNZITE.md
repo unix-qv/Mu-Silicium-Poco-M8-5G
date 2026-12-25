@@ -40,4 +40,14 @@ The second build displayed all eight early bands through firmware volume decompr
 The third build reached START PMICDXELA. The fourth adds AcpiTableDxe before PmicDxeLa, because the stock driver's DEPEX requires the ACPI SDT protocol. This provides the protocol only. No kunzite-specific Windows ACPI tables are included yet.
 
 The fourth build stopped at the same START PMICDXELA marker. The current RAM profile uses RamAPRIORI.inc and RamDXE.inc, with no vendor binaries or vendor raw sections. It can be built without the optional extraction step. It is for brief display and boot diagnostics. It has no charging control, phone key driver or storage access. Do not rely on it for charging or leave it running unattended.
-Hardware milestone: the user saw the Mu-Silicium logo on POCO M8 5G with this minimal RAM profile. No Windows payload or interactive menu was verified. The exact tested image is 1101824 bytes, SHA-256 e733446e9822bbd2cd2135c50570ce1b7f61089190c9435a6d8b753f50e26bd5. The unpacked FV contained none of the 50 extracted vendor driver GUIDs. This does not isolate a single faulty driver. The active boot DTB comes from the local HakiOS checkout (749e5d5).
+Hardware milestone: the user saw the Mu-Silicium logo on POCO M8 5G with this minimal RAM profile. The exact tested image is 1101824 bytes, SHA-256 `e733446e9822bbd2cd2135c50570ce1b7f61089190c9435a6d8b753f50e26bd5` (available in Releases). The unpacked FV contained none of the 50 extracted vendor driver GUIDs. This does not isolate a single faulty driver. The active boot DTB comes from the local HakiOS checkout (`749e5d5`).
+
+### Subsequent milestones & fixes
+
+- **RAM receiver & OS bring-up:** Using the `kunzite-gic-access.img` RAM receiver (`KZEFIRAM01`) and repacked `mu.efi`:
+  - **WinPE ARM64** boots from RAM with working display, touchscreen, USB screenshots, and 512 GB UFS partition detection (see [WinPE/README.md](WinPE/README.md)).
+  - **Linux** (postmarketOS v25.06 with Plasma Mobile / Phosh, and Debian Trixie with XFCE / Lomiri) boots from RAM on both postmarketOS 6.13 and vanilla mainline **Linux 7.3.11** with working `simpledrm` display (`1080×2392`), FocalTech FT5672 touchscreen (`kunzite-inputd`), and USB CDC NCM / SSH (see [Linux/kunzite-report.md](Linux/kunzite-report.md)).
+- **Overlay fixes against stock `uefi.elf` (`1d6932dc...`):**
+  - Updated `SecPagePoolCount` in `ConfigurationMapLib.c` from `0x800` to `0x1000` to match stock `uefiplat.cfg`.
+  - Added `USE_RAM_PROFILE` and `KUNZITE_RAM_TRACE` build switches in `kunzite.dsc` / `kunzite.fdf`.
+  - Added the 4 kunzite AMOLED panel XMLs (`Panel_p17_*.xml`) to `RAW.inc` and `kunzite_fw.py` for `USE_CUSTOM_DISPLAY_DRIVER=1`, and avoided emitting a redundant `[Depex] TRUE` when a binary `.depex` is extracted.

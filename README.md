@@ -1,17 +1,24 @@
-﻿# Mu-Silicium — Poco M8 5G (Unofficial Port)
+﻿# Mu-Silicium — POCO M8 5G (`kunzite`) [Unofficial]
 
-Unofficial [Project Silicium / Mu-Silicium](https://github.com/Project-Silicium/Mu-Silicium) UEFI port for the **Xiaomi Poco M8 5G**.
+Unofficial [Project Silicium / Mu-Silicium](https://github.com/Project-Silicium/Mu-Silicium) UEFI port for the **Xiaomi POCO M8 5G** (`kunzite`, Qualcomm SM6475 / Snapdragon 6 Gen 3).
 
 > [!WARNING]
-> This is an **unofficial** port and is not affiliated with Project Silicium. Use at your own risk. Flashing can brick your device.
+> This is an **unofficial** experimental RAM-boot port and is not affiliated with Project Silicium. Use at your own risk. Nothing in the provided RAM-boot scripts flashes partitions, but improper flashing can brick your device.
 
-See [Status.md](Status.md) for what works and what doesn't.
+## Status & Reports
 
-## Sources
+- Full feature table: [Status.md](Status.md)
+- Linux hardware check script, mainline 7.3.11 report & `.config`: [Linux/](Linux/README.md) ([kunzite-report.md](Linux/kunzite-report.md))
+- Prebuilt RAM logo test image: [Releases](https://github.com/unix-qv/Mu-Silicium-Poco-M8-5G/releases)
 
-This repo is an **overlay** for [Project-Silicium/Mu-Silicium](https://github.com/Project-Silicium/Mu-Silicium) (revision `08427148f2f344615b0106922aefdfaea6f1269c`). Device codename: **kunzite** (SM6475). Build and reproduce instructions are in [KUNZITE.md](KUNZITE.md).
+## Sources (Overlay)
 
-## WinPE (RAM boot)
+This repository is a source **overlay** for [Project-Silicium/Mu-Silicium](https://github.com/Project-Silicium/Mu-Silicium) (pinned revision `08427148f2f344615b0106922aefdfaea6f1269c`).
 
-Scripts to boot Windows PE ARM64 from RAM over fastboot (screenshots over USB included) are in [WinPE/](WinPE/README.md). Experimental, tested on one phone.
+- Build & reproduce instructions: [KUNZITE.md](KUNZITE.md)
+- Device tree (`kunzite.dtb`) reference: [hakios-sm6475](https://github.com/unix-qv/hakios-sm6475)
 
+## Booting (100% in RAM)
+
+- **Windows PE ARM64:** scripts, `kunzite-gic-access.img` receiver (`KZEFIRAM01`), and USB screenshot tool are in [WinPE/](WinPE/README.md). Touch works and internal 512 GB storage partitions are detected (read-only tested; `mu.efi` is not distributed in git).
+- **Linux (postmarketOS / Debian):** boots in RAM via `kunzite-gic-access.img` + repacked `mu.efi` with vanilla mainline **Linux 7.3.11** (config in [Linux/config-7.3.11](Linux/config-7.3.11)) or postmarketOS 6.13. Display (`simpledrm`, 1080×2392), touchscreen (`kunzite-inputd`), and USB CDC NCM / SSH work.

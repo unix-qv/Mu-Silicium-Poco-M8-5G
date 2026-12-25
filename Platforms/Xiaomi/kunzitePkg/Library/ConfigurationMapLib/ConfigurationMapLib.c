@@ -5,7 +5,7 @@ EFI_CONFIGURATION_ENTRY_DESCRIPTOR
 gConfigurationDescriptor[] = {
   // Configuration Map
   {"EnableShell", 0x1},
-  {"SecPagePoolCount", 0x800},
+  {"SecPagePoolCount", 0x1000},
   {"SharedIMEMBaseAddr", 0x146AA000},
   {"DloadCookieAddr", 0x1FD3000},
   {"DloadCookieValue", 0x10},

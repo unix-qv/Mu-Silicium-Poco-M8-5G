@@ -22,7 +22,7 @@
 | Internal Storage   |             | ⚠️    |
 | Side Buttons       |             | ✅    |
 | USB Host Mode      |             | ❌    |
-| USB Device Mode    |             | ❔    |
+| USB Device Mode    | RAM receiver / gadget | ⚠️    |
 | USB Power Delivery |             | ❔    |
 | Mass Storage       |             | ❔    |
 | Windows Boot       | WinPE boots | ⚠️    |

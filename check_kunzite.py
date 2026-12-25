@@ -28,7 +28,7 @@ for inc in (root/'Include').glob('*.inc'):
  for rel in re.findall(r'kunzitePkg/(Private/\S+)',inc.read_text()):
   if (root/'Private').exists(): assert (root/rel).is_file(),rel
   refs.add(rel)
-assert len(refs)==50 and not any('UFSDxe' in s or 'SdccDxe' in s or 'UsbMsdDxe' in s for s in refs)
+assert len(refs)==54 and not any('UFSDxe' in s or 'SdccDxe' in s or 'UsbMsdDxe' in s for s in refs)
 print('OK',len(rows),'regions,',len(refs),'private references')
 if len(sys.argv)>1:
  import runpy
