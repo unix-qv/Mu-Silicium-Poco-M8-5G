@@ -42,13 +42,13 @@
 |:------------|:-----:|
 | Display     | ✅    |
 | Touchscreen | ✅    |
-| USB / SSH   | ❔    |
-| Wi-Fi       | ❔    |
-| Bluetooth   | ❔    |
-| Audio       | ❔    |
-| Cameras     | ❔    |
-| Modem / SIM | ❔    |
-| GPU         | ❔    |
+| USB / SSH   | ✅    |
+| Wi-Fi       | ❌    |
+| Bluetooth   | ❌    |
+| Audio       | ❌    |
+| Cameras     | ❌    |
+| Modem / SIM | ❌    |
+| GPU         | ❌    |
 
 </td>
 <td valign="top">
@@ -62,8 +62,8 @@
 | Touchscreen      | ✅    |
 | Internal Storage | ⚠️    |
 | USB              | ✅    |
-| Wi-Fi            | ❔    |
-| GPU              | ❔    |
+| Wi-Fi            | ❌    |
+| GPU              | ❌    |
 
 </td>
 </tr>
