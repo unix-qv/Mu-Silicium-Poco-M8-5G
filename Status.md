@@ -32,10 +32,6 @@
 <tr>
 <td valign="top">
 
-<table>
-<tr>
-<td valign="top">
-
 **Linux**
 
 | Feature     | State |
