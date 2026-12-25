@@ -24,8 +24,8 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = kunzitePkg/kunzite.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
-  USE_RAM_PROFILE                = 1
-  KUNZITE_RAM_TRACE              = 1
+  USE_RAM_PROFILE                = 0
+  KUNZITE_RAM_TRACE              = 0
 
   #
   # 2 = SM6475

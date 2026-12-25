@@ -28,7 +28,7 @@ for inc in (root/'Include').glob('*.inc'):
  for rel in re.findall(r'kunzitePkg/(Private/\S+)',inc.read_text()):
   if (root/'Private').exists(): assert (root/rel).is_file(),rel
   refs.add(rel)
-assert len(refs)==54 and not any('UFSDxe' in s or 'SdccDxe' in s or 'UsbMsdDxe' in s for s in refs)
+assert len(refs)==57 and all(any(d in s for s in refs) for d in ('UFSDxe','SdccDxe','UsbMsdDxe'))
 print('OK',len(rows),'regions,',len(refs),'private references')
 if len(sys.argv)>1:
  import runpy
@@ -47,3 +47,9 @@ order=(root/'Include/APRIORI.inc').read_text()
 assert order.index('AcpiTableDxe.inf')<order.index('PmicDxeLa.inf')
 assert 'AcpiTableDxe.inf' in (root/'Include/DXE.inc').read_text()
 print("PMIC requires ACPI SDT, AcpiTableDxe precedes PmicDxeLa")
+assert (root/'Private/QcomPkg/Drivers/SPMIDxe/SPMIDxe.efi').read_bytes()[0x3774:0x3778] == bytes.fromhex('a30f0014')
+assert (root/'Private/QcomPkg/Drivers/PmicDxe/PmicDxeLa.efi').read_bytes()[0x163c:0x1640] == bytes.fromhex('00008052')
+assert (root/'Private/QcomPkg/Drivers/UFSDxe/UFSDxe.efi').read_bytes()[0x9960:0x9964] == bytes.fromhex('24460094')
+assert (root/'Private/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.efi').read_bytes()[0x3b7c:0x3b80] == bytes.fromhex('f5ffff17')
+assert '#ABL' in (root/'Private/RawFiles/uefipil.cfg').read_text()
+print("All 5 kunzite hardware patches verified")

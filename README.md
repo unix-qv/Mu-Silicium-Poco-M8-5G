@@ -20,5 +20,6 @@ This repository is a source **overlay** for [Project-Silicium/Mu-Silicium](https
 
 ## Booting (100% in RAM)
 
+- **Full Mu-Silicium UEFI (RAM boot):** Boots to the Project Silicium logo and UEFI Boot Manager (**Volume Up** to enter, **Power** to select) with working display, 512 GB UFS (`UFSDxe`), and USB Mass Storage (`Qualcomm MMC Storage`). Extract & auto-patch vendor drivers locally from stock `uefi.elf` via `kunzite_fw.py` (see [KUNZITE.md](KUNZITE.md)).
 - **Windows PE ARM64:** scripts, `kunzite-gic-access.img` receiver (`KZEFIRAM01`), and USB screenshot tool are in [WinPE/](WinPE/README.md). Touch works and internal 512 GB storage partitions are detected (read-only tested; `mu.efi` is not distributed in git).
 - **Linux (postmarketOS / Debian):** boots in RAM via `kunzite-gic-access.img` + repacked `mu.efi` with vanilla mainline **Linux 7.3.11** (config in [Linux/config-7.3.11](Linux/config-7.3.11)) or postmarketOS 6.13. Display (`simpledrm`, 1080×2392), touchscreen (`kunzite-inputd`), and USB CDC NCM / SSH work.

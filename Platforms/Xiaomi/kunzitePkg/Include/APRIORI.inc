@@ -48,6 +48,9 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
+  INF kunzitePkg/Private/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
+  INF kunzitePkg/Private/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+
 
   INF FatPkg/EnhancedFatDxe/Fat.inf
 
@@ -88,6 +91,8 @@ APRIORI DXE {
   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
+
+  INF kunzitePkg/Private/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
 
   INF kunzitePkg/Private/QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf

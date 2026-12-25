@@ -43,6 +43,8 @@
   INF FatPkg/EnhancedFatDxe/Fat.inf
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
+  INF kunzitePkg/Private/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+
   INF kunzitePkg/Private/QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf
@@ -65,6 +67,7 @@
 !endif
   INF kunzitePkg/Private/QcomPkg/Drivers/GpiDxe/GpiDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
+  INF kunzitePkg/Private/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
@@ -87,6 +90,8 @@
   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
+
+  INF kunzitePkg/Private/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
 
   INF kunzitePkg/Private/QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf
   INF kunzitePkg/Private/QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf

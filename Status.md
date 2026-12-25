@@ -18,13 +18,13 @@
 
 | Feature            | Description | State |
 |:-------------------|:------------|:-----:|
-| Display            |             | ✅    |
-| Internal Storage   |             | ⚠️    |
-| Side Buttons       |             | ✅    |
-| USB Host Mode      |             | ❌    |
-| USB Device Mode    | RAM receiver / gadget | ⚠️    |
+| Display            | SimpleFbDxe (1080×2392) | ✅    |
+| Internal Storage   | UFSDxe (512 GB UFS) | ✅    |
+| Side Buttons       | Vol+/Vol− + Power=Enter | ✅    |
+| USB Host Mode      | No 5V VBUS boost in UEFI | ❌    |
+| USB Device Mode    | UsbfnDwc3 / Mass Storage | ✅    |
 | USB Power Delivery |             | ❔    |
-| Mass Storage       |             | ❔    |
+| Mass Storage       | Qualcomm MMC Storage (509 GB) | ✅    |
 | Windows Boot       | WinPE boots | ⚠️    |
 | Linux Boot         | See Linux Status below | ✅    |
 

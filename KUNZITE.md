@@ -47,7 +47,13 @@ Hardware milestone: the user saw the Mu-Silicium logo on POCO M8 5G with this mi
 - **RAM receiver & OS bring-up:** Using the `kunzite-gic-access.img` RAM receiver (`KZEFIRAM01`) and repacked `mu.efi`:
   - **WinPE ARM64** boots from RAM with working display, touchscreen, USB screenshots, and 512 GB UFS partition detection (see [WinPE/README.md](WinPE/README.md)).
   - **Linux** (postmarketOS v25.06 with Plasma Mobile / Phosh, and Debian Trixie with XFCE / Lomiri) boots from RAM on both postmarketOS 6.13 and vanilla mainline **Linux 7.3.11** with working `simpledrm` display (`1080×2392`), FocalTech FT5672 touchscreen (`kunzite-inputd`), and USB CDC NCM / SSH (see [Linux/kunzite-report.md](Linux/kunzite-report.md)).
-- **Overlay fixes against stock `uefi.elf` (`1d6932dc...`):**
-  - Updated `SecPagePoolCount` in `ConfigurationMapLib.c` from `0x800` to `0x1000` to match stock `uefiplat.cfg`.
-  - Added `USE_RAM_PROFILE` and `KUNZITE_RAM_TRACE` build switches in `kunzite.dsc` / `kunzite.fdf`.
-  - Added the 4 kunzite AMOLED panel XMLs (`Panel_p17_*.xml`) to `RAW.inc` and `kunzite_fw.py` for `USE_CUSTOM_DISPLAY_DRIVER=1`, and avoided emitting a redundant `[Depex] TRUE` when a binary `.depex` is extracted.
+- **Full vendor Mu-Silicium UEFI bring-up (verified on hardware in both `DEBUG` and `RELEASE` RAM boots):**
+  - Switched `kunzite.dsc` default to `USE_RAM_PROFILE = 0` and `KUNZITE_RAM_TRACE = 0` (so `NetraniPkg`'s `ArmSmmuDetach` runs and detaches stale ABL SMMU contexts such as UFS stream `0x20` while preserving MDP display streams `0x800, 0x801, 0x804, 0xC01`).
+  - Enabled `UFSDxe.inf`, `SdccDxe.inf`, and `UsbMsdDxe.inf` in `DXE.inc` / `APRIORI.inc` (matching upstream `garnetPkg`).
+  - Encoded 5 hardware-verified binary/config fixes automatically inside `kunzite_fw.py` (strictly checked against stock `uefi.elf` SHA-256 `1d6932dc...`; no proprietary binaries are committed to git):
+    1. **`SPMIDxe.efi` (`0x3774` → `0x7600`):** Skip SPMI writes to slave 8 or non-owner EE, fixing the XPU `Synchronous external abort` at `0x0C73E008` (in `PmicDxeLa`) and `0x0C73D008` (in `BdsDxe → PmicDxe`).
+    2. **`PmicDxeLa.efi` (`0x163c`):** Bypass Xiaomi's PM7250B/MPC8011B ADC battery check (`mov w0, #0`) that otherwise fails with `adc_read error` / `EFI_DEVICE_ERROR` when chainloaded.
+    3. **`UFSDxe.efi` (`0x9960` → `0x1b1f0`):** Send SCSI `START STOP UNIT` (`ACTIVE = 1`) before `TEST UNIT READY` in `ufs_open`, waking the 512 GB UFS chip from ABL's sleep state (fixes SCSI Sense `02/04/02` / `ufs_error_log: 28b`).
+    4. **`ButtonsDxe.efi` (`0x3b7c` → `b 0x3b50`):** Map the Power button (`KEY_PWR`) from `SCAN_SUSPEND (0x102)` to `CHAR_CARRIAGE_RETURN (0x0D)` so Power acts as Enter in Project Mu's Boot Manager Menu.
+    5. **`uefipil.cfg`:** Comment out `ABL` under `[AUTO]` (`#ABL`) so `PILDxe` does not panic when chainloaded.
+  - **Hardware result:** Clean `RELEASE` build (`1,701,888` bytes) boots via `fastboot boot` straight to the Project Silicium logo, enters Boot Manager via **Volume Up**, navigates with **Volume Up/Down** and selects with **Power**, initializes the 512 GB UFS drive, and exposes **USB Mass Storage** (`USB\VID_05C6&PID_F000`, `Qualcomm MMC Storage`, 509 GB online in Windows). USB Host Mode (OTG flash drive in UEFI) does not power 5V VBUS, matching upstream `garnet`.
